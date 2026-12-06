@@ -614,13 +614,13 @@ class HandGestureRecognizer:
         
         # Voice commands
         if "open" in text:
-            if "calculator" in text or "calc" in text:
-                subprocess.Popen("calc.exe")
-                print("🧮 Calculator opened")
+            if "roblox" in text or "roblox.com" in text:
+                subprocess.Popen(["open", "-a", "Roblox"])
+                print("🎮 Roblox opened")
                 return True
             elif "notepad" in text or "note" in text:
-                subprocess.Popen("notepad.exe")
-                print("📝 Notepad opened")
+                subprocess.Popen(["open", "-a", "Notes"])
+                print("📝 Notes opened")
                 return True
             elif "browser" in text or "chrome" in text or "web" in text:
                 webbrowser.open("https://www.google.com")
@@ -637,15 +637,15 @@ class HandGestureRecognizer:
         
         elif "volume" in text:
             if "up" in text or "increase" in text:
-                pyautogui.press("volumeup")
+                subprocess.Popen(["osascript", "-e", "set volume output volume (output volume of (get volume settings) + 10)"])
                 print("🔊 Volume increased")
                 return True
             elif "down" in text or "decrease" in text:
-                pyautogui.press("volumedown")
+                subprocess.Popen(["osascript", "-e", "set volume output volume (output volume of (get volume settings) - 10)"])
                 print("🔉 Volume decreased")
                 return True
             elif "mute" in text:
-                pyautogui.press("volumemute")
+                subprocess.Popen(["osascript", "-e", "set volume output muted true"])
                 print("🔇 Volume muted")
                 return True
         
@@ -669,16 +669,16 @@ class HandGestureRecognizer:
         
         elif "close" in text or "quit" in text:
             if "application" in text or "app" in text:
-                pyautogui.hotkey("alt", "f4")
+                pyautogui.hotkey("cmd", "q")
                 print("❌ Application closed")
                 return True
             elif "window" in text:
-                pyautogui.hotkey("alt", "f4")
+                pyautogui.hotkey("cmd", "w")
                 print("❌ Window closed")
                 return True
         
         elif "screenshot" in text or "screen shot" in text:
-            pyautogui.hotkey("win", "shift", "s")
+            pyautogui.hotkey("cmd", "shift", "4")
             print("📸 Screenshot taken")
             return True
         
@@ -777,6 +777,8 @@ class JARVISVoiceController:
             "browser": self._open_browser,
             "web": self._open_browser,
             "chrome": self._open_browser,
+            "google": self._open_google,
+            "youtube": self._open_youtube,
             "time": self._tell_time,
             "clock": self._tell_time,
             "date": self._tell_date,
@@ -788,8 +790,16 @@ class JARVISVoiceController:
             "volume down": self._volume_down,
             "quieter": self._volume_down,
             "mute": self._volume_down,
+            "press enter": self._press_enter,
+            "press space": self._press_space,
+            "press tab": self._press_tab,
+            "press escape": self._press_escape,
+            "press esc": self._press_escape,
+            "screenshot": self._take_screenshot,
+            "screen shot": self._take_screenshot,
             "minimize": self._minimize_window,
             "close": self._close_window,
+            "window": self._close_window,
             "exit": self._close_window,
             "quit": self._quit_jarvis,
             "stop": self._quit_jarvis,
@@ -952,18 +962,57 @@ class JARVISVoiceController:
             
     def _open_calculator(self):
         """Open calculator"""
-        subprocess.Popen("calc.exe")
+        subprocess.Popen(["open", "-a", "Calculator"])
         print("🧮 Calculator opened")
         
+    def _open_roblox(self):
+        """Open roblox"""
+        subprocess.Popen(["open", "-a", "Roblox"])
+        print("🎮 Roblox opened")
+        
     def _open_notepad(self):
-        """Open notepad"""
-        subprocess.Popen("notepad.exe")
-        print("📝 Notepad opened")
+        """Open Notes app"""
+        subprocess.Popen(["open", "-a", "Notes"])
+        print("📝 Notes opened")
         
     def _open_browser(self):
         """Open web browser"""
         webbrowser.open("https://www.google.com")
         print("🌐 Browser opened")
+        
+    def _open_google(self):
+        """Open Google"""
+        webbrowser.open("https://www.google.com")
+        print("🌐 Google opened")
+        
+    def _open_youtube(self):
+        """Open YouTube"""
+        webbrowser.open("https://www.youtube.com")
+        print("📺 YouTube opened")
+        
+    def _press_enter(self):
+        """Press Enter key"""
+        import pyautogui
+        pyautogui.press("enter")
+        print("⏎ Enter pressed")
+        
+    def _press_space(self):
+        """Press Space key"""
+        import pyautogui
+        pyautogui.press("space")
+        print("␣ Space pressed")
+        
+    def _press_tab(self):
+        """Press Tab key"""
+        import pyautogui
+        pyautogui.press("tab")
+        print("⇥ Tab pressed")
+        
+    def _press_escape(self):
+        """Press Escape key"""
+        import pyautogui
+        pyautogui.press("escape")
+        print("⎋ Escape pressed")
         
     def _tell_time(self):
         """Tell current time"""
@@ -990,26 +1039,30 @@ class JARVISVoiceController:
         
     def _volume_up(self):
         """Increase volume"""
-        import pyautogui
-        pyautogui.press('volumeup')
+        subprocess.Popen(["osascript", "-e", "set volume output volume (output volume of (get volume settings) + 10)"])
         print("🔊 Volume increased")
         
     def _volume_down(self):
         """Decrease volume"""
-        import pyautogui
-        pyautogui.press('volumedown')
+        subprocess.Popen(["osascript", "-e", "set volume output volume (output volume of (get volume settings) - 10)"])
         print("🔉 Volume decreased")
+        
+    def _take_screenshot(self):
+        """Take screenshot"""
+        import pyautogui
+        pyautogui.hotkey("cmd", "shift", "4")
+        print("📸 Screenshot taken")
         
     def _minimize_window(self):
         """Minimize current window"""
         import pyautogui
-        pyautogui.hotkey('alt', 'f9')
+        pyautogui.hotkey('cmd', 'm')
         print("📱 Window minimized")
         
     def _close_window(self):
         """Close current window"""
         import pyautogui
-        pyautogui.hotkey('alt', 'f4')
+        pyautogui.hotkey('cmd', 'w')
         print("❌ Window closed")
         
     def _quit_jarvis(self):
@@ -1060,56 +1113,30 @@ class JARVISVoiceController:
             return 0.0
     
     def _generate_wave_data(self, audio_level):
-        """Generate audio meter/equalizer bar data like professional audio software"""
-        import time
-        import math
-        
-        current_time = time.time()
-        
-        # Create audio meter bars (like VU meter or equalizer)
-        meter_bars = []
-        num_bars = 20  # Number of frequency bars
-        
-        # Generate frequency bars with different responses
-        for i in range(num_bars):
-            # Different frequency ranges for each bar
-            freq_factor = i / num_bars  # 0.0 to 1.0
+        """Generate wave data for visualization"""
+        try:
+            import math
             
-            # Simulate different frequency responses
-            if freq_factor < 0.3:  # Low frequencies (bass)
-                bar_level = audio_level * (0.8 + 0.4 * math.sin(current_time * 2))
-            elif freq_factor < 0.7:  # Mid frequencies (vocals)
-                bar_level = audio_level * (1.0 + 0.6 * math.sin(current_time * 4))
-            else:  # High frequencies (treble)
-                bar_level = audio_level * (0.6 + 0.8 * math.sin(current_time * 6))
+            # Generate a simple wave pattern based on audio level
+            wave_points = []
+            samples = 50
             
-            # Add some randomness for realistic meter behavior
-            noise = (hash(str(current_time + i)) % 100) / 1000.0  # Small random variation
-            bar_level = max(0, min(1.0, bar_level + noise))
+            for i in range(samples):
+                # Create a wave pattern using sine/cosine with audio level modulation
+                x = i / samples * 2 * math.pi
+                amplitude = audio_level * 0.5  # Scale amplitude
+                y = math.sin(x) * amplitude
+                wave_points.append((x, y))
             
-            # Add decay for realistic meter behavior
-            if hasattr(self, 'last_bar_levels') and i < len(self.last_bar_levels):
-                decay_factor = 0.85  # How fast bars fall
-                bar_level = max(bar_level, self.last_bar_levels[i] * decay_factor)
+            self.audio_waves = wave_points
             
-            meter_bars.append({
-                'bar_index': i,
-                'level': bar_level,
-                'height': int(bar_level * 100),  # Height in pixels
-                'time': current_time,
-                'frequency_band': freq_factor
-            })
-        
-        # Store current levels for decay calculation
-        self.last_bar_levels = [bar['level'] for bar in meter_bars]
-        
-        # Keep meter data for visualization
-        self.audio_waves = meter_bars
+        except Exception as e:
+            self.audio_waves = []
     
     def _speak(self, text):
         """Text to speech"""
         try:
-            os.system(f'powershell -Command "Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak(\'{text}\')"')
+            subprocess.Popen(["say", text])
         except Exception as e:
             print(f"JARVIS speech error: {e}")
 
