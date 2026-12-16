@@ -1,0 +1,5 @@
+# Snyk tests pip projects on Python 3.7 unless told otherwise, which resolves
+# unpinned packages to releases this project never installs.
+version: v1.25.0
+language-settings:
+  python: '3.12'
